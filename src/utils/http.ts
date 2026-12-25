@@ -2,8 +2,10 @@ import axios, { AxiosError, type AxiosInstance } from 'axios'
 import HttpStatusCode from '../constants/httpStatusCode.enum'
 import { toast } from 'react-toastify'
 import type { AuthResponse } from '../types/auth.type'
-import { clearAccessTokenFromLS, getAccessTokenFromLS, saveAccessTokenToLS } from './auth'
+import { clearLS, getAccessTokenFromLS, setAccessTokenToLS, setProfileToLS } from './auth'
+import path from '../constants/path'
 
+//18:00
 class Http {
   instance: AxiosInstance
   private accessToken: string
@@ -32,12 +34,14 @@ class Http {
     this.instance.interceptors.response.use(
       (response) => {
         const { url } = response.config
-        if (url === '/login' || url === '/register') {
-          this.accessToken = (response.data as AuthResponse).data.access_token
-          saveAccessTokenToLS(this.accessToken) //luu vao LS
-        } else if (url === '/logout') {
+        const data = response.data as AuthResponse
+        if (url === path.login || url === path.register) {
+          this.accessToken = data.data.access_token
+          setAccessTokenToLS(this.accessToken) //luu vao LS
+          setProfileToLS(data.data.user)
+        } else if (url === path.logout) {
           this.accessToken = '' //return string rong de set vao LS
-          clearAccessTokenFromLS()
+          clearLS()
         }
         return response
       },
