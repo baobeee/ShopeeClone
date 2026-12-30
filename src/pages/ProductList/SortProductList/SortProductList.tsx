@@ -61,6 +61,7 @@ export default function SortProductList() {
               >
                 <path strokeLinecap='round' strokeLinejoin='round' d='m8.25 4.5 7.5 7.5-7.5 7.5' />
               </svg>
+              {/* end icon */}
             </button>
           </div>
         </div>
@@ -69,7 +70,4 @@ export default function SortProductList() {
       {/* end content */}
     </div>
   )
-}
-{
-  /* > icon */
 }
