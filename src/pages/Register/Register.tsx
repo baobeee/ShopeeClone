@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { omit } from 'lodash'
 import { schema, type Schema } from '../../utils/rules'
 import Input from '../../components/Input'
-import { registerAccount } from '../../apis/auth.api'
+import authApi from '../../apis/auth.api'
 import { isAxiosUnprocessableEntityError } from '../../utils/utils'
 import type { ErrorResponse } from '../../types/utils.type'
 import { useContext } from 'react'
@@ -29,7 +29,7 @@ export default function Register() {
   })
   // gửi dữ liệu lên server mà không có confirm_password
   const registerAccountMutation = useMutation({
-    mutationFn: (body: Omit<FormData, 'confirm_password'>) => registerAccount(body)
+    mutationFn: (body: Omit<FormData, 'confirm_password'>) => authApi.registerAccount(body)
   })
   // gửi dữ liệu lên server mà không có confirm_password
   const onSubmit = handleSubmit((data) => {

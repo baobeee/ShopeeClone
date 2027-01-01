@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { loginSchema, type LoginSchema } from '../../utils/rules'
 import { useMutation } from '@tanstack/react-query'
-import { login } from '../../apis/auth.api'
+import authApi from '../../apis/auth.api'
 import { isAxiosUnprocessableEntityError } from '../../utils/utils'
 import type { ErrorResponse } from '../../types/utils.type'
 import Input from '../../components/Input'
@@ -26,7 +26,7 @@ export default function Login() {
   })
 
   const loginMutation = useMutation({
-    mutationFn: (body: FormData) => login(body)
+    mutationFn: (body: FormData) => authApi.login(body)
   })
   // gửi dữ liệu lên server mà không có confirm_password
   const onSubmit = handleSubmit((data) => {

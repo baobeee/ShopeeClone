@@ -17,8 +17,8 @@ export default function SortProductList() {
           <select
             name=''
             id=''
-            value=''
             className='h-8 px-4 capitalize text-sm text-black text-left bg-white hover:bg-slate-100 outline-none'
+            defaultValue=''
           >
             <option value='' disabled>
               Giá
