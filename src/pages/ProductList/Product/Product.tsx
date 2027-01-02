@@ -1,30 +1,33 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import type { Product as ProductType } from '../../../types/product.type'
+import { formatCurrency, formatNumberToSocialNumber } from '../../../utils/utils'
 
-//06:25
-export default function Product() {
+interface Props {
+  product: ProductType
+}
+
+export default function Product({ product }: Props) {
   return (
     <Link to='/'>
       <div className='bg-white shadow rounded-sm hover:translate-y-[-0,03rem] hover:shadow-md duration-100 transition-transform overflow-hidden'>
         <div className='w-full pt-[100%] relative'>
           <img
             className='absolute top-0 left-0 bg-white w-full h-full object-cover'
-            src='https://i.pinimg.com/736x/7a/b9/30/7ab930f01b6c5c03ae3bfd7ce1eed063.jpg'
-            alt='product-image'
+            src={product.image}
+            alt={product.name}
           />
         </div>
         <div className='p-2 overflow-hidden'>
-          <div className='min-h-8 line-clamp-2 text-xs'>
-            [FULLBOX] Túi Kẹp Nách Nữ Đeo Vai Da Mềm Phong Cách Hàn Quốc Sang Chảnh Đi Chơi Dự Tiệc TX08
-          </div>
+          <div className='min-h-8 line-clamp-2 text-xs'>{product.name}</div>
           <div className='flex items-center mt-3'>
             <div className='line-through max-w-[50%] text-gray-500 truncate'>
               <span className='text-xs'>đ</span>
-              <span className=''>5.000</span>
+              <span className=''>{formatCurrency(product.price_before_discount)}</span>
             </div>
             <div className='text-orange ml-1 truncate'>
               <span className='text-xs'>đ</span>
-              <span className=''>2.000</span>
+              <span className=''>{formatCurrency(product.price)}</span>
             </div>
           </div>
           <div className='mt-3 flex items-center justify-end'>
@@ -65,7 +68,7 @@ export default function Product() {
               </div>
             </div>
             <div className='ml-2 text-sm'>
-              <span>5.66k</span>
+              <span>{formatNumberToSocialNumber(product.sold)}</span>
               <span className='ml-1'>Đã bán </span>
             </div>
           </div>

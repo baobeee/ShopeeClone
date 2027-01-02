@@ -20,3 +20,19 @@ export function isAxiosUnprocessableEntityError<FormError>(error: unknown): erro
 
   return isUnprocessableEntity
 }
+
+//convert number to currency format 12345 -> 12.345
+export function formatCurrency(currency: number) {
+  return new Intl.NumberFormat('de-DE').format(currency)
+}
+
+//convert number to social format 12345 -> 12.3k
+export function formatNumberToSocialNumber(value: number) {
+  return new Intl.NumberFormat('en', {
+    // notation: 'compact',
+    maximumFractionDigits: 1
+  })
+    .format(value)
+    .replace('.', ',')
+    .toLowerCase()
+}
